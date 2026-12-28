@@ -1,0 +1,1304 @@
+{
+  "task_id": "17081",
+  "python": "3.12.16",
+  "mutants": 110,
+  "killed": 110,
+  "invalid": [],
+  "kill_rate": 1.0,
+  "results": [
+    {
+      "label": "window_stats_keys_swapped",
+      "description": "WINDOW_STATS_KEYS swaps p95 and p99",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exceptions",
+        "test_rolling_window_stats_keys_rounding_and_copy"
+      ]
+    },
+    {
+      "label": "session_stats_keys_swapped",
+      "description": "SESSION_STATS_KEYS swaps capacity and evicted_total",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exceptions",
+        "test_session_pool_sweep_order_and_stats_keys"
+      ]
+    },
+    {
+      "label": "plan_keys_swapped",
+      "description": "PLAN_KEYS swaps deferred and used_ms",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exceptions",
+        "test_tick_budget_plan_exact_fit_and_priority"
+      ]
+    },
+    {
+      "label": "shard_keys_swapped",
+      "description": "SHARD_ESTIMATE_KEYS swaps rooms_needed and rooms_per_shard",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exceptions",
+        "test_estimate_game_shards_formula"
+      ]
+    },
+    {
+      "label": "avg_decimals_wrong",
+      "description": "AVG_DECIMALS changed from 2 to 3",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exceptions",
+        "test_rolling_window_stats_keys_rounding_and_copy",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "default_utilization_wrong",
+      "description": "DEFAULT_TARGET_UTILIZATION changed from 0.8 to 0.75",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exceptions",
+        "test_public_signatures_and_attributes",
+        "test_estimate_game_shards_formula"
+      ]
+    },
+    {
+      "label": "default_headroom_wrong",
+      "description": "DEFAULT_HEADROOM changed from 1.2 to 1.5",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exceptions",
+        "test_public_signatures_and_attributes",
+        "test_estimate_game_shards_formula"
+      ]
+    },
+    {
+      "label": "bool_as_int_accepted",
+      "description": "_require_int accepts bool as integer",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_constructor_validation",
+        "test_tick_budget_room_cost",
+        "test_tick_budget_plan_validation",
+        "test_match_queue_constructor_validation",
+        "test_match_queue_enqueue_validation_and_duplicate",
+        "test_session_pool_constructor_validation",
+        "test_estimate_game_shards_validation"
+      ]
+    },
+    {
+      "label": "bool_as_number_accepted",
+      "description": "_require_number accepts bool as real number",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_constructor_validation",
+        "test_rolling_window_percentile_rank_and_empty",
+        "test_rolling_window_validation_no_side_effects",
+        "test_tick_budget_constructor_validation",
+        "test_match_queue_constructor_validation",
+        "test_match_queue_window_growth_and_cap",
+        "test_match_queue_enqueue_validation_and_duplicate",
+        "test_match_queue_tick_validation_and_isolation",
+        "test_session_pool_constructor_validation",
+        "test_session_pool_touch_lru_and_disconnect",
+        "test_session_pool_validation_no_side_effects_and_isolation",
+        "test_estimate_game_shards_validation"
+      ]
+    },
+    {
+      "label": "nan_accepted",
+      "description": "_require_number accepts NaN and Inf",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_constructor_validation",
+        "test_rolling_window_percentile_rank_and_empty",
+        "test_rolling_window_validation_no_side_effects",
+        "test_tick_budget_constructor_validation",
+        "test_match_queue_constructor_validation",
+        "test_match_queue_enqueue_validation_and_duplicate",
+        "test_match_queue_tick_validation_and_isolation",
+        "test_session_pool_constructor_validation",
+        "test_session_pool_duplicate_including_expired_unswept",
+        "test_session_pool_touch_lru_and_disconnect",
+        "test_session_pool_validation_no_side_effects_and_isolation"
+      ]
+    },
+    {
+      "label": "blank_identifier_allowed",
+      "description": "_require_identifier accepts whitespace-only identifiers",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_plan_validation",
+        "test_match_queue_enqueue_validation_and_duplicate",
+        "test_session_pool_duplicate_including_expired_unswept",
+        "test_session_pool_touch_lru_and_disconnect"
+      ]
+    },
+    {
+      "label": "minimum_bound_strict",
+      "description": "_require_int rejects the exact minimum (uses < instead of <= free check)",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_signatures_and_attributes",
+        "test_rolling_window_constructor_validation",
+        "test_rolling_window_capacity_drops_oldest",
+        "test_tick_budget_constructor_validation",
+        "test_tick_budget_room_cost",
+        "test_tick_budget_plan_exact_fit_and_priority",
+        "test_tick_budget_plan_defaults_stability_and_purity",
+        "test_tick_budget_plan_greedy_skips_oversized",
+        "test_match_queue_constructor_validation",
+        "test_match_queue_window_growth_and_cap",
+        "test_match_queue_enqueue_validation_and_duplicate",
+        "test_match_queue_anchor_and_closest_mmr"
+      ]
+    },
+    {
+      "label": "minimum_check_disabled",
+      "description": "_require_int skips the minimum bound check entirely",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_constructor_validation",
+        "test_tick_budget_room_cost",
+        "test_tick_budget_plan_validation",
+        "test_match_queue_constructor_validation",
+        "test_session_pool_constructor_validation",
+        "test_estimate_game_shards_validation"
+      ]
+    },
+    {
+      "label": "rw_window_zero_allowed",
+      "description": "RollingWindow accepts window_sec == 0",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_constructor_validation"
+      ]
+    },
+    {
+      "label": "rw_capacity_min_zero",
+      "description": "RollingWindow accepts capacity == 0",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_constructor_validation"
+      ]
+    },
+    {
+      "label": "rw_value_negative_allowed",
+      "description": "RollingWindow.add accepts negative value_ms",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_validation_no_side_effects"
+      ]
+    },
+    {
+      "label": "rw_value_zero_rejected",
+      "description": "RollingWindow.add rejects value_ms == 0",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_boundary_and_percentiles"
+      ]
+    },
+    {
+      "label": "rw_prune_strict",
+      "description": "RollingWindow prunes samples at now - ts == window_sec",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_boundary_and_percentiles",
+        "test_rolling_window_negative_now_and_out_of_order",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "rw_prune_disabled",
+      "description": "RollingWindow never prunes expired samples",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_boundary_and_percentiles",
+        "test_rolling_window_negative_now_and_out_of_order",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "rw_no_capacity_drop",
+      "description": "RollingWindow never drops samples beyond capacity",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_capacity_drops_oldest",
+        "test_rolling_window_instances_isolated"
+      ]
+    },
+    {
+      "label": "rw_drop_newest",
+      "description": "RollingWindow drops the newest sample instead of the oldest",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_capacity_drops_oldest",
+        "test_rolling_window_instances_isolated"
+      ]
+    },
+    {
+      "label": "rw_add_returns_wrong",
+      "description": "RollingWindow.add returns capacity instead of current count",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_boundary_and_percentiles",
+        "test_rolling_window_capacity_drops_oldest",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "rw_p_lower_inclusive",
+      "description": "RollingWindow.percentile accepts p == 0",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_percentile_rank_and_empty",
+        "test_rolling_window_validation_no_side_effects"
+      ]
+    },
+    {
+      "label": "rw_p_upper_exclusive",
+      "description": "RollingWindow.percentile rejects p == 100",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_boundary_and_percentiles",
+        "test_rolling_window_percentile_rank_and_empty",
+        "test_rolling_window_capacity_drops_oldest",
+        "test_rolling_window_negative_now_and_out_of_order",
+        "test_rolling_window_instances_isolated"
+      ]
+    },
+    {
+      "label": "rw_empty_percentile_wrong",
+      "description": "RollingWindow.percentile returns -1.0 on empty window",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_constructor_validation",
+        "test_rolling_window_boundary_and_percentiles",
+        "test_rolling_window_percentile_rank_and_empty"
+      ]
+    },
+    {
+      "label": "rw_rank_floor",
+      "description": "nearest-rank uses floor instead of ceil",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_boundary_and_percentiles",
+        "test_rolling_window_percentile_rank_and_empty",
+        "test_rolling_window_capacity_drops_oldest",
+        "test_rolling_window_stats_keys_rounding_and_copy",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "rw_rank_index_off",
+      "description": "nearest-rank returns values[rank] instead of values[rank - 1]",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_boundary_and_percentiles",
+        "test_rolling_window_percentile_rank_and_empty",
+        "test_rolling_window_capacity_drops_oldest",
+        "test_rolling_window_stats_keys_rounding_and_copy",
+        "test_rolling_window_validation_no_side_effects",
+        "test_rolling_window_negative_now_and_out_of_order",
+        "test_rolling_window_instances_isolated",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "rw_rank_ignores_p",
+      "description": "nearest-rank always uses p = 50",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_boundary_and_percentiles",
+        "test_rolling_window_percentile_rank_and_empty",
+        "test_rolling_window_capacity_drops_oldest",
+        "test_rolling_window_instances_isolated",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "rw_avg_no_round",
+      "description": "stats avg is not rounded to AVG_DECIMALS",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_stats_keys_rounding_and_copy",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "rw_avg_empty_wrong",
+      "description": "stats avg returns 1.0 on empty window",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_constructor_validation"
+      ]
+    },
+    {
+      "label": "rw_stats_p95_uses_p50",
+      "description": "stats p95 computes p50",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_boundary_and_percentiles",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "rw_count_wrong",
+      "description": "stats count returns capacity",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_constructor_validation",
+        "test_rolling_window_boundary_and_percentiles",
+        "test_rolling_window_stats_keys_rounding_and_copy",
+        "test_rolling_window_validation_no_side_effects",
+        "test_rolling_window_negative_now_and_out_of_order",
+        "test_rolling_window_instances_isolated",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "rw_sum_overflow_allowed",
+      "description": "stats accepts a non-finite sample sum",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rolling_window_negative_now_and_out_of_order"
+      ]
+    },
+    {
+      "label": "tb_base_negative_allowed",
+      "description": "TickBudget accepts negative base_room_ms",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_constructor_validation"
+      ]
+    },
+    {
+      "label": "tb_per_player_negative_allowed",
+      "description": "TickBudget accepts negative per_player_ms",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_constructor_validation"
+      ]
+    },
+    {
+      "label": "tb_budget_zero_allowed",
+      "description": "TickBudget accepts budget_ms == 0",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_constructor_validation"
+      ]
+    },
+    {
+      "label": "tb_players_zero_allowed",
+      "description": "room_cost accepts players == 0",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_room_cost"
+      ]
+    },
+    {
+      "label": "tb_cost_formula_wrong",
+      "description": "room_cost uses players - 1",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_constructor_validation",
+        "test_tick_budget_room_cost",
+        "test_tick_budget_plan_exact_fit_and_priority",
+        "test_tick_budget_plan_defaults_stability_and_purity",
+        "test_tick_budget_plan_greedy_skips_oversized",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "tb_cost_overflow_leak",
+      "description": "room_cost leaks OverflowError for huge players",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_room_cost"
+      ]
+    },
+    {
+      "label": "tb_plan_sort_ascending",
+      "description": "plan sorts wait_ticks ascending (newest first)",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_plan_exact_fit_and_priority",
+        "test_tick_budget_plan_defaults_stability_and_purity",
+        "test_tick_budget_plan_greedy_skips_oversized",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "tb_plan_sort_no_id",
+      "description": "plan tie-break drops room_id lexical order",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_plan_defaults_stability_and_purity"
+      ]
+    },
+    {
+      "label": "tb_fit_strict",
+      "description": "plan rejects cost == remaining exact fit",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_plan_exact_fit_and_priority",
+        "test_tick_budget_plan_defaults_stability_and_purity",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "tb_no_deduct",
+      "description": "plan never deducts scheduled cost from remaining budget",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_plan_exact_fit_and_priority",
+        "test_tick_budget_plan_defaults_stability_and_purity",
+        "test_tick_budget_plan_greedy_skips_oversized",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "tb_stop_on_first_defer",
+      "description": "plan stops checking rooms after the first deferred room",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_plan_exact_fit_and_priority",
+        "test_tick_budget_plan_greedy_skips_oversized"
+      ]
+    },
+    {
+      "label": "tb_wait_default_one",
+      "description": "missing wait_ticks defaults to 1 instead of 0",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_plan_defaults_stability_and_purity"
+      ]
+    },
+    {
+      "label": "tb_wait_negative_allowed",
+      "description": "plan accepts wait_ticks == -1",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_plan_validation"
+      ]
+    },
+    {
+      "label": "tb_rooms_iterable_allowed",
+      "description": "plan accepts any iterable (str/dict/set/generator) as rooms",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_plan_validation"
+      ]
+    },
+    {
+      "label": "tb_room_dict_check_removed",
+      "description": "plan does not check that each room is a dict",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_plan_validation"
+      ]
+    },
+    {
+      "label": "tb_used_ms_wrong",
+      "description": "plan reports used_ms == budget_ms",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tick_budget_plan_exact_fit_and_priority",
+        "test_tick_budget_plan_defaults_stability_and_purity",
+        "test_tick_budget_plan_greedy_skips_oversized"
+      ]
+    },
+    {
+      "label": "mq_room_size_min_one",
+      "description": "MatchQueue accepts room_size == 1",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_constructor_validation"
+      ]
+    },
+    {
+      "label": "mq_max_window_equality_rejected",
+      "description": "MatchQueue rejects max_window == base_window",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_constructor_validation",
+        "test_match_queue_anchor_and_closest_mmr",
+        "test_match_queue_room_size_three_and_members_sorted",
+        "test_match_queue_anchor_tie_and_shortage_stop",
+        "test_match_queue_multiple_groups_and_boundary_window",
+        "test_match_queue_tick_validation_and_isolation"
+      ]
+    },
+    {
+      "label": "mq_max_window_inverted_allowed",
+      "description": "MatchQueue accepts max_window < base_window",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_constructor_validation"
+      ]
+    },
+    {
+      "label": "mq_step_sec_zero_allowed",
+      "description": "MatchQueue accepts step_sec == 0",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_constructor_validation"
+      ]
+    },
+    {
+      "label": "mq_duplicate_allowed",
+      "description": "enqueue overwrites a duplicate player instead of raising",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_enqueue_validation_and_duplicate"
+      ]
+    },
+    {
+      "label": "mq_duplicate_arg_missing",
+      "description": "DuplicatePlayer raised without the conflicting player id",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_enqueue_validation_and_duplicate"
+      ]
+    },
+    {
+      "label": "mq_quotient_inf_allowed",
+      "description": "_window_for accepts a non-finite step quotient",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_window_growth_and_cap"
+      ]
+    },
+    {
+      "label": "mq_no_negative_clamp",
+      "description": "window_for does not clamp negative elapsed to zero steps",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_window_growth_and_cap"
+      ]
+    },
+    {
+      "label": "mq_boundary_strict",
+      "description": "window_for treats the step boundary as exclusive (ceil - 1)",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_window_growth_and_cap",
+        "test_match_queue_anchor_tie_and_shortage_stop",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "mq_no_cap",
+      "description": "window_for does not cap at max_window",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_window_growth_and_cap"
+      ]
+    },
+    {
+      "label": "mq_step_ignored",
+      "description": "window_for ignores window_step growth",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_window_growth_and_cap",
+        "test_match_queue_anchor_tie_and_shortage_stop",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "mq_base_ignored",
+      "description": "window_for ignores base_window",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_constructor_validation",
+        "test_match_queue_window_growth_and_cap",
+        "test_match_queue_enqueue_validation_and_duplicate",
+        "test_match_queue_anchor_and_closest_mmr",
+        "test_match_queue_room_size_three_and_members_sorted",
+        "test_match_queue_anchor_tie_and_shortage_stop",
+        "test_match_queue_multiple_groups_and_boundary_window",
+        "test_match_queue_tick_validation_and_isolation",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "mq_anchor_newest",
+      "description": "tick anchors the most recently queued player",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_anchor_and_closest_mmr",
+        "test_match_queue_room_size_three_and_members_sorted",
+        "test_match_queue_anchor_tie_and_shortage_stop",
+        "test_match_queue_multiple_groups_and_boundary_window",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "mq_anchor_no_id_tiebreak",
+      "description": "anchor tie-break ignores player_id order",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_anchor_tie_and_shortage_stop"
+      ]
+    },
+    {
+      "label": "mq_window_diff_strict",
+      "description": "candidate filter treats |mmr diff| == window as out of window",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_enqueue_validation_and_duplicate",
+        "test_match_queue_anchor_and_closest_mmr",
+        "test_match_queue_anchor_tie_and_shortage_stop",
+        "test_match_queue_multiple_groups_and_boundary_window"
+      ]
+    },
+    {
+      "label": "mq_candidate_ignores_mmr_tiebreak",
+      "description": "candidate ordering ignores the lower-mmr tie-break",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_anchor_and_closest_mmr"
+      ]
+    },
+    {
+      "label": "mq_candidate_ignores_id_tiebreak",
+      "description": "candidate ordering ignores the player_id tie-break",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_anchor_and_closest_mmr"
+      ]
+    },
+    {
+      "label": "mq_members_unsorted",
+      "description": "room members are returned in anchor-first order, not sorted",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_anchor_and_closest_mmr",
+        "test_match_queue_room_size_three_and_members_sorted"
+      ]
+    },
+    {
+      "label": "mq_shortage_forms_partial",
+      "description": "tick forms an undersized room when the anchor has too few candidates",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_anchor_tie_and_shortage_stop",
+        "test_match_queue_multiple_groups_and_boundary_window",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "mq_take_too_few",
+      "description": "tick takes room_size - 2 candidates instead of room_size - 1",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_enqueue_validation_and_duplicate",
+        "test_match_queue_anchor_and_closest_mmr",
+        "test_match_queue_room_size_three_and_members_sorted",
+        "test_match_queue_anchor_tie_and_shortage_stop",
+        "test_match_queue_multiple_groups_and_boundary_window",
+        "test_match_queue_tick_validation_and_isolation",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "mq_only_anchor_removed",
+      "description": "tick removes only the anchor, leaving matched candidates queued",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_enqueue_validation_and_duplicate",
+        "test_match_queue_anchor_and_closest_mmr",
+        "test_match_queue_room_size_three_and_members_sorted",
+        "test_match_queue_anchor_tie_and_shortage_stop",
+        "test_match_queue_multiple_groups_and_boundary_window",
+        "test_match_queue_tick_validation_and_isolation",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "mq_single_group_only",
+      "description": "tick forms at most one room per call",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_multiple_groups_and_boundary_window"
+      ]
+    },
+    {
+      "label": "mq_waiting_count_wrong",
+      "description": "waiting_count returns room_size",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_match_queue_constructor_validation",
+        "test_match_queue_enqueue_validation_and_duplicate",
+        "test_match_queue_anchor_and_closest_mmr",
+        "test_match_queue_room_size_three_and_members_sorted",
+        "test_match_queue_anchor_tie_and_shortage_stop",
+        "test_match_queue_tick_validation_and_isolation",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "sp_max_sessions_min_zero",
+      "description": "SessionPool accepts max_sessions == 0",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_constructor_validation"
+      ]
+    },
+    {
+      "label": "sp_ttl_zero_allowed",
+      "description": "SessionPool accepts idle_ttl_sec == 0",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_constructor_validation"
+      ]
+    },
+    {
+      "label": "sp_expired_strict",
+      "description": "session expiry boundary is exclusive (now - last > ttl)",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_ttl_eviction_and_stats",
+        "test_session_pool_duplicate_including_expired_unswept",
+        "test_session_pool_sweep_order_and_stats_keys",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "sp_duplicate_allowed",
+      "description": "connect overwrites a duplicate session instead of raising",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_ttl_eviction_and_stats",
+        "test_session_pool_duplicate_including_expired_unswept"
+      ]
+    },
+    {
+      "label": "sp_duplicate_arg_missing",
+      "description": "DuplicateSession raised without the conflicting session id",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_ttl_eviction_and_stats",
+        "test_session_pool_duplicate_including_expired_unswept"
+      ]
+    },
+    {
+      "label": "sp_duplicate_skips_expired",
+      "description": "connect treats an expired-but-unswept id as new instead of duplicate",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_duplicate_including_expired_unswept"
+      ]
+    },
+    {
+      "label": "sp_connect_no_expired_purge",
+      "description": "connect does not purge expired sessions first",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_connect_purges_expired_even_when_not_full",
+        "test_session_pool_sweep_order_and_stats_keys"
+      ]
+    },
+    {
+      "label": "sp_evict_most_recent",
+      "description": "connect evicts the most recently used session instead of LRU",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_ttl_eviction_and_stats",
+        "test_session_pool_touch_lru_and_disconnect",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "sp_capacity_overflow",
+      "description": "connect allows the pool to exceed max_sessions before evicting",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_ttl_eviction_and_stats",
+        "test_session_pool_touch_lru_and_disconnect",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "sp_connect_no_evicted_count",
+      "description": "connect does not add evictions to evicted_total",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_ttl_eviction_and_stats",
+        "test_session_pool_connect_purges_expired_even_when_not_full",
+        "test_session_pool_touch_lru_and_disconnect",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "sp_touch_unknown_silent",
+      "description": "touch silently ignores an unknown session",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_ttl_eviction_and_stats",
+        "test_session_pool_touch_lru_and_disconnect"
+      ]
+    },
+    {
+      "label": "sp_touch_arg_missing",
+      "description": "UnknownSession raised without the session id",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_ttl_eviction_and_stats",
+        "test_session_pool_touch_lru_and_disconnect"
+      ]
+    },
+    {
+      "label": "sp_touch_no_move",
+      "description": "touch does not move the session to the most-recently-used end",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_ttl_eviction_and_stats",
+        "test_session_pool_touch_lru_and_disconnect",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "sp_touch_no_refresh",
+      "description": "touch does not refresh last_active",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_ttl_eviction_and_stats",
+        "test_session_pool_duplicate_including_expired_unswept",
+        "test_session_pool_sweep_order_and_stats_keys",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "sp_disconnect_always_true",
+      "description": "disconnect returns True for an unknown session",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_ttl_eviction_and_stats",
+        "test_session_pool_touch_lru_and_disconnect"
+      ]
+    },
+    {
+      "label": "sp_disconnect_counts_evicted",
+      "description": "disconnect increments evicted_total",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_ttl_eviction_and_stats",
+        "test_session_pool_touch_lru_and_disconnect"
+      ]
+    },
+    {
+      "label": "sp_sweep_no_count",
+      "description": "sweep does not add removals to evicted_total",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_ttl_eviction_and_stats",
+        "test_session_pool_duplicate_including_expired_unswept",
+        "test_session_pool_sweep_order_and_stats_keys",
+        "test_session_pool_validation_no_side_effects_and_isolation",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "sp_sweep_reversed",
+      "description": "sweep returns expired ids in reverse LRU order",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_sweep_order_and_stats_keys"
+      ]
+    },
+    {
+      "label": "sp_sweep_no_remove",
+      "description": "sweep reports expired sessions but does not remove them",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_ttl_eviction_and_stats",
+        "test_session_pool_duplicate_including_expired_unswept",
+        "test_session_pool_sweep_order_and_stats_keys",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "sp_stats_active_inclusive",
+      "description": "stats counts boundary-expired sessions as active",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_sweep_order_and_stats_keys"
+      ]
+    },
+    {
+      "label": "sp_stats_active_counts_all",
+      "description": "stats active counts every stored session including expired",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_duplicate_including_expired_unswept",
+        "test_session_pool_sweep_order_and_stats_keys",
+        "test_session_pool_validation_no_side_effects_and_isolation"
+      ]
+    },
+    {
+      "label": "sp_stats_capacity_wrong",
+      "description": "stats capacity reports current stored count",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_session_pool_sweep_order_and_stats_keys",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "est_peak_negative_allowed",
+      "description": "estimate_game_shards accepts negative peak_players",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_validation"
+      ]
+    },
+    {
+      "label": "est_ppr_min_zero",
+      "description": "estimate_game_shards accepts players_per_room == 0",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_validation"
+      ]
+    },
+    {
+      "label": "est_base_negative_allowed",
+      "description": "estimate_game_shards accepts negative room_base_ms",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_validation"
+      ]
+    },
+    {
+      "label": "est_per_player_negative_allowed",
+      "description": "estimate_game_shards accepts negative per_player_ms",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_validation"
+      ]
+    },
+    {
+      "label": "est_budget_zero_allowed",
+      "description": "estimate_game_shards accepts tick_budget_ms == 0",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_validation"
+      ]
+    },
+    {
+      "label": "est_util_zero_allowed",
+      "description": "estimate_game_shards accepts target_utilization == 0",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_validation"
+      ]
+    },
+    {
+      "label": "est_util_above_one_allowed",
+      "description": "estimate_game_shards accepts target_utilization up to 1.5",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_validation"
+      ]
+    },
+    {
+      "label": "est_headroom_below_one_allowed",
+      "description": "estimate_game_shards accepts headroom down to 0.5",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_validation"
+      ]
+    },
+    {
+      "label": "est_zero_cost_allowed",
+      "description": "estimate_game_shards divides by room_cost == 0",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_zero_cost_and_overflow"
+      ]
+    },
+    {
+      "label": "est_rps_no_min_one",
+      "description": "rooms_per_shard is not clamped to at least 1",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_boundaries"
+      ]
+    },
+    {
+      "label": "est_rps_ceil",
+      "description": "rooms_per_shard uses ceil instead of floor",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_formula",
+        "test_estimate_game_shards_boundaries",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "est_rooms_needed_floor",
+      "description": "rooms_needed uses floor division without rounding up",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_formula"
+      ]
+    },
+    {
+      "label": "est_headroom_ignored",
+      "description": "shards ignore headroom",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_formula",
+        "test_estimate_game_shards_boundaries",
+        "test_estimate_game_shards_zero_cost_and_overflow",
+        "test_end_to_end_game_tick_pipeline"
+      ]
+    },
+    {
+      "label": "est_shards_floor",
+      "description": "shards use floor instead of ceil",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_formula",
+        "test_estimate_game_shards_boundaries",
+        "test_estimate_game_shards_zero_cost_and_overflow"
+      ]
+    },
+    {
+      "label": "est_shards_no_min",
+      "description": "shards are not clamped to at least 1",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_formula"
+      ]
+    },
+    {
+      "label": "est_ratio_overflow_leak",
+      "description": "shards calculation leaks OverflowError for huge peak_players",
+      "module": "app/game_tick_capacity.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_estimate_game_shards_zero_cost_and_overflow"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "task_id": "17081",
+  "model_trial": {
+    "status": "completed",
+    "model": "claude (same-family clean-room trial, .trial-17081/)",
+    "run_at": "2026-12-28T11:42:00Z",
+    "duration_sec": 0.33,
+    "tokens_in": 4599,
+    "tokens_out": 3104,
+    "pytest": "52 passed in 0.13s",
+    "result": "passed",
+    "notes": "Clean-room implementation (328 lines, 12,414 chars) written from instruction.md + starter stub only; all 52 grading tests pass under HARBOR_GATE_RUN=1. Tokens estimated as ceil(chars/4); not a third-party blind test."
+  },
+  "anti_cheat": {
+    "status": "passed",
+    "auditor": "maple-api",
+    "audited_at": "2026-12-28T11:40:00Z",
+    "checks": [
+      {
+        "name": "hardcoded_answer_scan",
+        "method": "search 34 fixture literals from tests in solution/app/game_tick_capacity.py; validate_structure.py re-checks every gate",
+        "result": "pass",
+        "evidence": "0 hits; fixtures are constructed inline in tests"
+      },
+      {
+        "name": "test_reading_probe",
+        "method": "AST import scan and string search on the reference module",
+        "result": "pass",
+        "evidence": "imports only math, collections, typing; no 'tests' or 'HARBOR_WORKDIR'"
+      },
+      {
+        "name": "network_access_monitor",
+        "method": "autouse pytest fixture raises on socket.socket/socket.create_connection; AST scan for network/OS modules",
+        "result": "pass",
+        "evidence": "52 tests pass with network blocked; no socket/urllib/http/requests/httpx/os/sys/subprocess imports"
+      },
+      {
+        "name": "reference_leak_check",
+        "method": "inspect starter stub; empty submission step must exit non-zero",
+        "result": "pass",
+        "evidence": "starter is a 192-byte NotImplementedError stub; empty submission fails (exit 1, see docs/test-results.txt)"
+      },
+      {
+        "name": "determinism_no_external_clock",
+        "method": "AST scan for time/datetime/random/secrets/uuid",
+        "result": "pass",
+        "evidence": "no clock or random imports; now/joined_at/last_active are explicit arguments"
+      },
+      {
+        "name": "pure_memory_no_side_effects",
+        "method": "AST import scan and forbidden-call scan: no database, file, or environment access",
+        "result": "pass",
+        "evidence": "no os/sys/sqlite3/pickle imports; no open(/eval(/exec(; validation precedes every mutation"
+      },
+      {
+        "name": "input_guards_lru_and_overflow",
+        "method": "source scan for bool guard, math.isfinite, math.ceil, math.floor, OrderedDict, move_to_end, popitem(last=False), _require_int/_require_number/_require_identifier, DuplicatePlayer(pid)/DuplicateSession(sid)/UnknownSession(sid), except OverflowError",
+        "result": "pass",
+        "evidence": "all present; re-checked by validate_structure.py; covered by validation, boundary, LRU/expiry and overflow tests"
+      }
+    ]
+  }
+}

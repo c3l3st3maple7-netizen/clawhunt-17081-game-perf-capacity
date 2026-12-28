@@ -1,0 +1,88 @@
+{
+  "task_id": "17081",
+  "title": "游戏后端实时对局容量工程：滚动帧耗时窗口分位、Tick 预算房间调度、MMR 匹配队列、会话池与分片估算",
+  "estimate_hours": 18,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "环境与规格骨架",
+      "depends_on": [],
+      "checkpoint": "Python>=3.12 / 关键文件与判分工具齐全；task.yaml / instruction.md 公开符号 / milestones+edges / 遥测 / 审计 / 许可 / validate_structure.py 全部通过",
+      "check": "python3 environment/check_env.py && python3 scripts/validate_structure.py",
+      "est_minutes": 90
+    },
+    {
+      "id": "M2",
+      "name": "滚动窗口分位与会话池",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "RollingWindow 等号边界、capacity 丢最旧、nearest-rank p50/p95/p99、stats 键序与 avg 舍入、bool/NaN/Inf/空白零副作用校验；SessionPool TTL 等号过期、过期优先清理、LRU 淘汰、touch 复活、disconnect/sweep/stats；公开常量/异常/签名/属性",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'rolling_window or session_pool or public_constants or public_signatures' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M3",
+      "name": "Tick 预算排程",
+      "depends_on": [
+        "M2"
+      ],
+      "checkpoint": "(-wait_ticks, room_id) 优先级与稳定 tie-break、cost == remaining 含等号、贪心跳过装不下的继续检查、wait_ticks 缺省 0、room_cost/plan 全量校验与输入不变",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'tick_budget' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M4",
+      "name": "MMR 匹配队列",
+      "depends_on": [
+        "M3"
+      ],
+      "checkpoint": "窗口随等待步进增长并封顶（步边界含等号、负跨度钳制）、重复入队 DuplicatePlayer(pid)、锚点 (joined_at, player_id)、最近 MMR 与 tie-break、|mmr 差| == window 含等号、成员排序、锚点凑不齐停止、一 tick 多房、参数校验",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'match_queue' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M5",
+      "name": "分片估算与端到端",
+      "depends_on": [
+        "M4"
+      ],
+      "checkpoint": "estimate_game_shards 逐字公式、整数上取整 rooms_needed、rooms_per_shard/shards 下限 1、room_cost<=0 拒绝、溢出守卫、全部参数校验；窗口→排程→匹配→会话池→分片端到端一致",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'shards or end_to_end' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M6",
+      "name": "判分测试、变异、审计与文档",
+      "depends_on": [
+        "M4",
+        "M5"
+      ],
+      "checkpoint": "空提交失败、参考解全量通过、变异 100% 被杀、ruff/mypy 0、模型试做与反作弊审计 completed/passed、遥测 6/6 exit 0",
+      "check": "sh scripts/run.sh",
+      "est_minutes": 150
+    }
+  ],
+  "edges": [
+    {"from": "M1", "to": "M2"},
+    {"from": "M2", "to": "M3"},
+    {"from": "M3", "to": "M4"},
+    {"from": "M4", "to": "M5"},
+    {"from": "M4", "to": "M6"},
+    {"from": "M5", "to": "M6"}
+  ],
+  "telemetry": {
+    "fields": [
+      "milestone_id",
+      "timestamp",
+      "started_at",
+      "finished_at",
+      "wait_ms",
+      "tokens_in",
+      "tokens_out",
+      "agent_turns"
+    ],
+    "log_path": "docs/run-telemetry.jsonl",
+    "note": "每个里程碑记录开始/结束时间戳、等待时长(wait_ms)与 token 用量；缺失任一字段检查点判失败。"
+  }
+}
